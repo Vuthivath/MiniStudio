@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+
+:root {
+    color-scheme: dark;
+    --studio-main: #242424;
+    --studio-accent: #9cd81d;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--studio-main);
+    /* Subtle studio hardware dot-grid texture */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #f4f4f5;
+    font-family:
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none; /* Prevents rubber-band scrolling like a native app */
+}
+
+/* Keep controls feeling like hardware, not selectable web text */
+button,
+label,
+h1,
+span {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Sleek dark scrollbar */
+::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #242424;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #343434;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #474747;
+}
+
+/* ==========================================
+   DAW-STYLE SLIDERS (Chrome, Safari, Edge, Firefox)
+   ========================================== */
+input[type='range'] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    height: 18px;
+}
+
+input[type='range']:focus {
+    outline: none;
+}
+
+/* --- Chrome / Edge / Safari --- */
+input[type='range']::-webkit-slider-runnable-track {
+    height: 6px;
+    background: #343434;
+    border-radius: 999px;
+    border: 1px solid #474747;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--studio-accent);
+    margin-top: -5px;
+    border: 2px solid var(--studio-main);
+    box-shadow: 0 0 8px rgba(156, 216, 29, 0.55);
+    transition: transform 0.1s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* --- Firefox (fixes the missing track / floating dot!) --- */
+input[type='range']::-moz-range-track {
+    height: 6px;
+    background: #343434;
+    border-radius: 999px;
+    border: 1px solid #474747;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+input[type='range']::-moz-range-thumb {
+    height: 14px;
+    width: 14px;
+    border-radius: 50%;
+    background: var(--studio-accent);
+    border: 2px solid var(--studio-main);
+    box-shadow: 0 0 8px rgba(156, 216, 29, 0.55);
+    transition: transform 0.1s ease;
+}
+
+input[type='range']::-moz-range-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* --- Per-track Volume Sliders (subtle zinc fader) --- */
+input[type='range'].volume-slider::-webkit-slider-runnable-track {
+    height: 4px;
+    background: #343434;
+    border: 1px solid #474747;
+}
+
+input[type='range'].volume-slider::-webkit-slider-thumb {
+    background: #e4e4e7;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    height: 12px;
+    width: 12px;
+    margin-top: -5px;
+}
+
+input[type='range'].volume-slider::-moz-range-track {
+    height: 4px;
+    background: #343434;
+    border: 1px solid #474747;
+}
+
+input[type='range'].volume-slider::-moz-range-thumb {
+    background: #e4e4e7;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    height: 12px;
+    width: 12px;
+}
