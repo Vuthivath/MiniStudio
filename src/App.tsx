@@ -713,10 +713,10 @@ export default function App() {
     const nextPatternIndex = (activePattern + 1) % PATTERN_COUNT;
 
     return (
-        <div className="min-h-screen bg-[#242424] text-zinc-100 p-4 md:p-6 flex flex-col items-center justify-center">
-            <div className="w-fit max-w-full bg-[#2d2d2d] border border-[#3a3a3a] rounded-2xl p-5 shadow-2xl">
+        <div className="min-h-screen bg-[#242424] text-zinc-100 p-2 sm:p-4 md:p-6 flex flex-col items-center justify-start sm:justify-center">
+            <div className="w-full sm:w-fit max-w-full bg-[#2d2d2d] border border-[#3a3a3a] rounded-xl sm:rounded-2xl p-3 sm:p-5 shadow-2xl">
                 {/* Transport Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b border-[#3a3a3a]">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-4 pb-3 border-b border-[#3a3a3a]">
                     <div className="flex flex-wrap items-center gap-3">
                         <div className="flex items-center gap-2.5">
                             <h1 className="text-xl font-bold tracking-tight">MiniStudio</h1>
@@ -817,7 +817,7 @@ export default function App() {
                 </div>
 
                 {/* Song Chain Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-2 py-1.5 bg-[#242424]/70 rounded-lg border border-[#3a3a3a]">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4 px-2 py-1.5 bg-[#242424]/70 rounded-lg border border-[#3a3a3a] overflow-x-auto">
                     <div className="flex items-center gap-2">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                             Song Chain
@@ -871,10 +871,10 @@ export default function App() {
                 </div>
 
                 {/* Step Grid */}
-                <div className="overflow-x-auto pb-2">
+                <div className="overflow-x-auto pb-2 -mx-1 px-1">
                     <div className="flex items-center gap-3 min-w-max px-1.5 mb-1.5">
-                        <div className="w-60 shrink-0 text-[10px] text-zinc-500 pl-2">
-                            Scroll pad: velocity · Drag edge: length
+                        <div className="w-52 sm:w-60 shrink-0 text-[10px] text-zinc-500 pl-2 sticky left-0 z-20 bg-[#2d2d2d]">
+                            Scroll pad: vel · Drag edge: len
                         </div>
                         <div className="flex gap-1.5">
                             {Array.from({ length: STEPS }).map((_, i) => (
@@ -909,7 +909,7 @@ export default function App() {
                                         e.preventDefault();
                                         setOpenMenuTrack(openMenuTrack === track.id ? null : track.id);
                                     }}
-                                    className="w-60 flex flex-col gap-1 pl-2.5 pr-2 py-1.5 bg-[#2d2d2d] rounded border border-[#3a3a3a] relative shrink-0">
+                                    className="w-52 sm:w-60 sticky left-0 z-20 flex flex-col gap-1 pl-2.5 pr-2 py-1.5 bg-[#2d2d2d] rounded border border-[#3a3a3a] relative shrink-0 shadow-sm">
                                     <span className={`absolute left-0 top-0 bottom-0 w-1 rounded-l ${track.color}`} />
                                     <div className="flex items-center justify-between gap-1">
                                         <span className="text-xs font-semibold tracking-wide uppercase text-zinc-200 pl-1">
